@@ -1,12 +1,43 @@
-/* Classical Composers — shared stylesheet */
+/* Classical Composers — shared stylesheet
+   Theme follows the system setting via prefers-color-scheme. */
 
 :root {
-  --ink: #17130c;          /* page background */
-  --panel: #211b11;        /* card / panel background */
-  --cream: #f2e9d8;        /* primary text */
-  --cream-dim: #c9bda6;    /* secondary text */
-  --gold: #c9a45c;         /* accent */
-  --gold-dim: #8a7448;
+  color-scheme: dark light;
+
+  /* Dark theme (default) */
+  --bg: #17130c;            /* page background */
+  --panel: #211b11;         /* card / panel background */
+  --text: #f2e9d8;          /* primary text */
+  --text-dim: #c9bda6;      /* secondary text */
+  --accent: #c9a45c;        /* gold accent */
+  --accent-dim: #8a7448;    /* muted gold for borders / secondary accents */
+  --accent-hover: #f2e9d8;  /* link hover color */
+  --card-border: #35301f;
+  --divider: #2c2618;
+  --footer-text: #7a6f5c;
+  --footer-link: #9c8c6b;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --portrait-filter: sepia(0.12);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --bg: #f6f1e6;          /* warm paper */
+    --panel: #fffdf7;
+    --text: #2b2416;
+    --text-dim: #6d614b;
+    --accent: #8f6f2f;      /* darker gold for contrast on light bg */
+    --accent-dim: #a08650;
+    --accent-hover: #6d5320;
+    --card-border: #ddd2ba;
+    --divider: #e6dcc4;
+    --footer-text: #8d8270;
+    --footer-link: #7c6c4c;
+    --shadow: rgba(90, 70, 30, 0.18);
+    --portrait-filter: none;
+  }
 }
 
 * {
@@ -16,8 +47,8 @@
 }
 
 body {
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--bg);
+  color: var(--text);
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.55;
   min-height: 100vh;
@@ -26,12 +57,12 @@ body {
 }
 
 a {
-  color: var(--gold);
+  color: var(--accent);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--cream);
+  color: var(--accent-hover);
 }
 
 /* ---------- Header ---------- */
@@ -48,22 +79,22 @@ a:hover {
 }
 
 .site-header h1 a {
-  color: var(--cream);
+  color: var(--text);
 }
 
 .site-header h1 a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .site-header .subtitle {
-  color: var(--cream-dim);
+  color: var(--text-dim);
   font-style: italic;
   margin-top: 0.6rem;
   font-size: 1.05rem;
 }
 
 .ornament {
-  color: var(--gold);
+  color: var(--accent);
   letter-spacing: 0.6em;
   margin-top: 1rem;
   font-size: 0.9rem;
@@ -84,7 +115,7 @@ a:hover {
 .composer-card {
   display: block;
   background: var(--panel);
-  border: 1px solid #35301f;
+  border: 1px solid var(--card-border);
   border-radius: 6px;
   overflow: hidden;
   text-align: center;
@@ -93,8 +124,8 @@ a:hover {
 
 .composer-card:hover {
   transform: translateY(-4px);
-  border-color: var(--gold-dim);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  border-color: var(--accent-dim);
+  box-shadow: 0 10px 24px var(--shadow);
 }
 
 .composer-card img {
@@ -103,12 +134,12 @@ a:hover {
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: top center;
-  filter: sepia(0.12);
+  filter: var(--portrait-filter);
   transition: filter 0.18s ease;
 }
 
 .composer-card:hover img {
-  filter: sepia(0);
+  filter: none;
 }
 
 .composer-card .card-text {
@@ -118,11 +149,11 @@ a:hover {
 .composer-card h2 {
   font-size: 1.15rem;
   font-weight: normal;
-  color: var(--cream);
+  color: var(--text);
 }
 
 .composer-card .years {
-  color: var(--cream-dim);
+  color: var(--text-dim);
   font-style: italic;
   font-size: 0.9rem;
   margin-top: 0.2rem;
@@ -143,9 +174,9 @@ a:hover {
 
 .composer-profile img {
   width: 100%;
-  border: 1px solid var(--gold-dim);
+  border: 1px solid var(--accent-dim);
   border-radius: 6px;
-  filter: sepia(0.12);
+  filter: var(--portrait-filter);
 }
 
 .composer-profile h2 {
@@ -157,13 +188,13 @@ a:hover {
 
 .composer-profile .years {
   text-align: center;
-  color: var(--cream-dim);
+  color: var(--text-dim);
   font-style: italic;
   margin-top: 0.15rem;
 }
 
 .composer-profile .blurb {
-  color: var(--cream-dim);
+  color: var(--text-dim);
   font-size: 0.95rem;
   margin-top: 0.8rem;
   text-align: center;
@@ -172,8 +203,8 @@ a:hover {
 .works h2 {
   font-weight: normal;
   font-size: 1.3rem;
-  color: var(--gold);
-  border-bottom: 1px solid var(--gold-dim);
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent-dim);
   padding-bottom: 0.5rem;
   margin-bottom: 1.2rem;
 }
@@ -187,7 +218,7 @@ a:hover {
   counter-increment: work;
   padding: 0.65rem 0 0.65rem 2.6rem;
   position: relative;
-  border-bottom: 1px solid #2c2618;
+  border-bottom: 1px solid var(--divider);
 }
 
 .works li::before {
@@ -197,16 +228,16 @@ a:hover {
   top: 0.7rem;
   width: 2rem;
   text-align: right;
-  color: var(--gold);
+  color: var(--accent);
   font-size: 0.95rem;
 }
 
 .works .work-title {
-  color: var(--cream);
+  color: var(--text);
 }
 
 .works .work-year {
-  color: var(--gold-dim);
+  color: var(--accent-dim);
   font-style: italic;
   margin-left: 0.5rem;
   white-space: nowrap;
@@ -214,7 +245,7 @@ a:hover {
 
 .works .work-note {
   display: block;
-  color: var(--cream-dim);
+  color: var(--text-dim);
   font-size: 0.9rem;
   margin-top: 0.15rem;
 }
@@ -236,7 +267,7 @@ a:hover {
 
 .not-found h2 {
   font-weight: normal;
-  color: var(--gold);
+  color: var(--accent);
   margin-bottom: 0.75rem;
 }
 
@@ -245,14 +276,14 @@ a:hover {
 .site-footer {
   margin-top: auto;
   text-align: center;
-  color: #7a6f5c;
+  color: var(--footer-text);
   font-size: 0.8rem;
   padding: 1.5rem 1rem 2rem;
-  border-top: 1px solid #2c2618;
+  border-top: 1px solid var(--divider);
 }
 
 .site-footer a {
-  color: #9c8c6b;
+  color: var(--footer-link);
 }
 
 /* ---------- Responsive ---------- */
