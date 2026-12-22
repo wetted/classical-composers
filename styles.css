@@ -1,0 +1,274 @@
+/* Classical Composers — shared stylesheet */
+
+:root {
+  --ink: #17130c;          /* page background */
+  --panel: #211b11;        /* card / panel background */
+  --cream: #f2e9d8;        /* primary text */
+  --cream-dim: #c9bda6;    /* secondary text */
+  --gold: #c9a45c;         /* accent */
+  --gold-dim: #8a7448;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--cream);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  text-align: center;
+  padding: 3.5rem 1rem 2rem;
+}
+
+.site-header h1 {
+  font-size: 2.6rem;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+}
+
+.site-header h1 a {
+  color: var(--cream);
+}
+
+.site-header h1 a:hover {
+  color: var(--gold);
+}
+
+.site-header .subtitle {
+  color: var(--cream-dim);
+  font-style: italic;
+  margin-top: 0.6rem;
+  font-size: 1.05rem;
+}
+
+.ornament {
+  color: var(--gold);
+  letter-spacing: 0.6em;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Composer grid (homepage) ---------- */
+
+.composer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.75rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.composer-card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid #35301f;
+  border-radius: 6px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.composer-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-dim);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.composer-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  filter: sepia(0.12);
+  transition: filter 0.18s ease;
+}
+
+.composer-card:hover img {
+  filter: sepia(0);
+}
+
+.composer-card .card-text {
+  padding: 0.9rem 0.75rem 1.1rem;
+}
+
+.composer-card h2 {
+  font-size: 1.15rem;
+  font-weight: normal;
+  color: var(--cream);
+}
+
+.composer-card .years {
+  color: var(--cream-dim);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+/* ---------- Composer detail page ---------- */
+
+.composer-page {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.composer-profile img {
+  width: 100%;
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  filter: sepia(0.12);
+}
+
+.composer-profile h2 {
+  font-size: 1.6rem;
+  font-weight: normal;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.composer-profile .years {
+  text-align: center;
+  color: var(--cream-dim);
+  font-style: italic;
+  margin-top: 0.15rem;
+}
+
+.composer-profile .blurb {
+  color: var(--cream-dim);
+  font-size: 0.95rem;
+  margin-top: 0.8rem;
+  text-align: center;
+}
+
+.works h2 {
+  font-weight: normal;
+  font-size: 1.3rem;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold-dim);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.works ol {
+  list-style: none;
+  counter-reset: work;
+}
+
+.works li {
+  counter-increment: work;
+  padding: 0.65rem 0 0.65rem 2.6rem;
+  position: relative;
+  border-bottom: 1px solid #2c2618;
+}
+
+.works li::before {
+  content: counter(work, upper-roman);
+  position: absolute;
+  left: 0;
+  top: 0.7rem;
+  width: 2rem;
+  text-align: right;
+  color: var(--gold);
+  font-size: 0.95rem;
+}
+
+.works .work-title {
+  color: var(--cream);
+}
+
+.works .work-year {
+  color: var(--gold-dim);
+  font-style: italic;
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+
+.works .work-note {
+  display: block;
+  color: var(--cream-dim);
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Error state ---------- */
+
+.not-found {
+  max-width: 600px;
+  margin: 2rem auto;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.not-found h2 {
+  font-weight: normal;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: auto;
+  text-align: center;
+  color: #7a6f5c;
+  font-size: 0.8rem;
+  padding: 1.5rem 1rem 2rem;
+  border-top: 1px solid #2c2618;
+}
+
+.site-footer a {
+  color: #9c8c6b;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .composer-page {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .composer-profile {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .site-header h1 {
+    font-size: 2rem;
+  }
+}

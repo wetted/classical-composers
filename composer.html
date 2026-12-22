@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composer — The 10 Most Popular Classical Composers</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1><a href="index.html">The 10 Most Popular Classical Composers</a></h1>
+    <div class="ornament">&#10087; &#10087; &#10087;</div>
+  </header>
+
+  <main id="main">
+    <!-- rendered by JS from composers.js based on ?composer= parameter -->
+  </main>
+
+  <footer class="site-footer">
+    Portraits are public-domain images sourced via
+    <a href="https://www.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>.
+    Works lists are curated from widely recognized popular favorites.
+  </footer>
+
+  <script src="composers.js"></script>
+  <script>
+    const main = document.getElementById("main");
+
+    const params = new URLSearchParams(window.location.search);
+    const id = (params.get("composer") || "").toLowerCase();
+    const c = COMPOSERS[id];
+
+    if (!c) {
+      // Unknown or missing composer: show a friendly error.
+      const box = document.createElement("div");
+      box.className = "not-found";
+      box.innerHTML =
+        "<h2>Composer not found</h2>" +
+        "<p>That composer isn't in our collection. " +
+        '<a href="index.html">Return to the homepage</a> to browse all ten.</p>';
+      main.appendChild(box);
+    } else {
+      document.title = c.name + " — The 10 Most Popular Classical Composers";
+
+      const page = document.createElement("div");
+      page.className = "composer-page";
+
+      // --- Left column: portrait + bio ---
+      const profile = document.createElement("aside");
+      profile.className = "composer-profile";
+
+      const img = document.createElement("img");
+      img.src = c.image;
+      img.alt = "Portrait of " + c.name;
+
+      const back = document.createElement("a");
+      back.className = "back-link";
+      back.href = "index.html";
+      back.textContent = "\u2190 All composers";
+
+      const h2 = document.createElement("h2");
+      h2.textContent = c.name;
+
+      const years = document.createElement("p");
+      years.className = "years";
+      years.textContent = c.years;
+
+      const blurb = document.createElement("p");
+      blurb.className = "blurb";
+      blurb.textContent = c.blurb;
+
+      profile.appendChild(back);
+      profile.appendChild(img);
+      profile.appendChild(h2);
+      profile.appendChild(years);
+      profile.appendChild(blurb);
+
+      // --- Right column: 10 works ---
+      const works = document.createElement("section");
+      works.className = "works";
+
+      const worksTitle = document.createElement("h2");
+      worksTitle.textContent = "10 Most Popular Compositions";
+
+      const ol = document.createElement("ol");
+
+      for (const w of c.works) {
+        const li = document.createElement("li");
+
+        const title = document.createElement("span");
+        title.className = "work-title";
+        title.textContent = w.title;
+
+        const year = document.createElement("span");
+        year.className = "work-year";
+        year.textContent = w.year;
+
+        const note = document.createElement("span");
+        note.className = "work-note";
+        note.textContent = w.note;
+
+        li.appendChild(title);
+        li.appendChild(year);
+        li.appendChild(note);
+        ol.appendChild(li);
+      }
+
+      works.appendChild(worksTitle);
+      works.appendChild(ol);
+
+      page.appendChild(profile);
+      page.appendChild(works);
+      main.appendChild(page);
+    }
+  </script>
+
+</body>
+</html>

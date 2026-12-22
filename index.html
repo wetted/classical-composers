@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The 10 Most Popular Classical Composers</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1><a href="index.html">The 10 Most Popular Classical Composers</a></h1>
+    <p class="subtitle">Click a portrait or a name to see their ten most popular compositions</p>
+    <div class="ornament">&#10087; &#10087; &#10087;</div>
+  </header>
+
+  <main>
+    <div class="composer-grid" id="composer-grid">
+      <!-- cards rendered by JS from composers.js -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Portraits are public-domain images sourced via
+    <a href="https://www.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>.
+    Works lists are curated from widely recognized popular favorites.
+  </footer>
+
+  <script src="composers.js"></script>
+  <script>
+    const grid = document.getElementById("composer-grid");
+
+    for (const id of COMPOSER_ORDER) {
+      const c = COMPOSERS[id];
+      const card = document.createElement("a");
+      card.className = "composer-card";
+      card.href = "composer.html?composer=" + encodeURIComponent(id);
+
+      const img = document.createElement("img");
+      img.src = c.image;
+      img.alt = "Portrait of " + c.name;
+      img.loading = "lazy";
+
+      const text = document.createElement("div");
+      text.className = "card-text";
+
+      const h2 = document.createElement("h2");
+      h2.textContent = c.name;
+
+      const years = document.createElement("p");
+      years.className = "years";
+      years.textContent = c.years;
+
+      text.appendChild(h2);
+      text.appendChild(years);
+      card.appendChild(img);
+      card.appendChild(text);
+      grid.appendChild(card);
+    }
+  </script>
+
+</body>
+</html>
